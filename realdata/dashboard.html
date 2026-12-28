@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlasmaWatch results</title>
+<meta name="claude:search" content="Dashboard of the PlasmaWatch experiment: how well three AI models predict plasma disruptions in real MAST discharges, what happens when sensors fail, and which ways of filling in lost readings help. Has graphs of single discharges with predicted and actual disruption times, and a sensor failure heatmap.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#100f0e);--panel:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5f5b56,#a5a09a);--line:light-dark(#dcd8d2,#35322f);--brick:light-dark(#c8371e,#f06a50);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--grey:light-dark(#a29d96,#77726c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 16px;max-width:20ch;font-weight:700;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;margin:56px 0 8px}
+h3{font-size:17px;margin:0 0 4px}
+p{max-width:70ch;margin:0 0 16px}
+.panel{background:var(--panel);padding:20px;margin-top:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+thead th{border-bottom:2px solid var(--ink);font-size:14px;font-weight:600;vertical-align:bottom}
+tbody th{font-weight:600}
+.num{text-align:end;padding-inline:10px}
+.note{color:var(--soft);font-size:14px}.note a{color:inherit}
+.bar{position:relative;height:16px;min-width:110px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--s1)}
+.bar.f i{background:var(--brick)}
+.bar b{position:absolute;top:7px;height:2px;background:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;color:var(--ink);background:var(--panel);border:1px solid var(--soft);border-radius:4px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:8px 0}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-inline-end:6px;vertical-align:middle}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--soft)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--panel);padding:8px 10px;font-size:13px;line-height:1.45;border-radius:4px;display:none;z-index:9;max-width:260px}
+.heat td{padding:2px;border:0;min-width:74px}.heat td div{padding:9px 6px;text-align:center;border-radius:3px}
+.heat .harm{box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.heat tbody th{border:0;padding:2px 10px 2px 0;font-weight:400}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:14px}pre{overflow-x:auto;margin:0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.bar{min-width:64px}main{padding-top:24px}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<p>Fusion machines hold extremely hot gas, called plasma, in place with magnets. Sometimes the plasma suddenly escapes. That is a disruption, and it can damage the machine. This page tests how well AI can warn of one, and what happens when the sensors it relies on break. One run of the machine is called a discharge.</p>
+<div class="panel" id="failed" role="alert" hidden></div>
+<div class="panel scroll"><table id="main"></table></div>
+<p class="note" id="mainnote" style="margin-top:10px"></p>
+
+<h2>Look at single discharges</h2>
+<p>Picked at random from the test set, not chosen for good results. The first one shown has an alarm in time. An alarm goes off when a line reaches its alarm level.</p>
+<div class="controls">
+<label>Discharge<select id="shot"></select></label>
+<button id="prev" type="button">Previous</button><button id="next" type="button">Next</button>
+<button id="fail" type="button" aria-pressed="false">Make three sensor groups fail</button>
+</div>
+<div class="panel"><p id="what" style="margin:0 0 8px"></p>
+<h3>Plasma current, kA</h3><div class="legend" id="l1"></div><svg id="c1" height="190"></svg>
+<h3 style="margin-top:20px">Risk, as a share of each model's alarm level</h3><div class="legend" id="l2"></div><svg id="c2" height="230"></svg></div>
+
+<section id="s6"><h2>When sensors fail</h2>
+<p id="lead6"></p>
+<div class="controls"><label>AI model<select id="m6"></select></label><label>Failure starts<select id="w6"><option value="0">At the start of the discharge</option><option value="1" id="late"></option></select></label><label>Show the change in<select id="k6"><option value="detection">Disruptions detected</option><option value="false_alarms">False alarms</option></select></label></div>
+<div class="panel scroll"><table class="heat" id="heat"></table></div>
+<p class="note" style="margin-top:10px">Change in percentage points compared with working sensors. Red is worse, blue is better. More detections together with more false alarms is no gain: the alarm just goes off more often. A frame means the failure does harm by the rule fixed before the results: at least 5 points worse, on either measure, and more than chance explains.</p></section>
+
+<section id="s7"><h2>Getting lost readings back</h2>
+<p id="lead7"></p>
+<div class="controls"><label>AI model<select id="m7"></select></label><label>Failure<select id="f7"></select></label></div>
+<div class="panel scroll"><table id="rep"></table></div>
+<p class="note" style="margin-top:10px">"Works" means it wins back at least half of the lost detection and adds at most 5 points of false alarms. "Error" is the typical distance from the true reading, in standard deviations.</p></section>
+
+<section id="s9"><h2>Noticing broken sensors by itself</h2>
+<p id="lead9"></p>
+<div class="controls"><label>AI model<select id="m9"></select></label><label>Failure<select id="f9"></select></label><label>Sensors<select id="g9"></select></label></div>
+<div class="panel scroll"><table id="watch"></table></div>
+<p class="note" style="margin-top:10px">"Told at once" is the best any detector could do. "Found" is the share of broken sensor groups noticed within 20 ms. "Harm" follows the same rule as above.</p></section>
+
+<!--MORE-->
+
+<h2>How this was measured</h2>
+<div class="two"><div class="panel"><h3>Discharges</h3><table id="parts"></table><p class="note" id="left" style="margin:10px 0 0"></p></div>
+<div class="panel"><h3>Settings of this run</h3><pre id="settings"></pre></div></div>
+<p class="note" style="margin-top:16px">The measurements are real. The sensor failures were made on the computer. No fusion expert has checked these results yet.</p>
+<p class="note">Measurements: MAST tokamak, UK Atomic Energy Authority, from the <a href="https://github.com/ukaea/fair-mast">FAIR-MAST</a> archive and <a href="https://github.com/UKAEA-IBM-STFC-Fusion-FMs/tokamark">TokaMark</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. They were reduced to one value per millisecond, and sensors were broken on purpose. The graphs here are shared under the same licence. UKAEA has not made or approved this page.</p>
+</main>
+<div id="tip" role="status"></div>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i), P=D.phase5, R=P.results, AI=['logistic regression','boosted trees','recurrent network'], SIMPLE=['current gap','clock','random','always on'];
+const COL={'logistic regression':'var(--s1)','boosted trees':'var(--s2)','recurrent network':'var(--s3)'};
+const pc=(v,d=0)=>v==null?'none':(v*100).toFixed(d)+'%', cap=s=>s[0].toUpperCase()+s.slice(1), pts=v=>{const n=Math.round(v*100);return n>0?'+'+n:n<0?'−'+-n:'0'};
+const lo=P.config.min_warning*1000, hi=P.config.max_warning*1000;
+const lead=`${+(P.config.fault_lead*1000).toFixed(3)} ms`; $('late').textContent=`${lead} before the disruption`;
+if(D.failed.length){$('failed').hidden=false; $('failed').innerHTML='<strong>Check failed</strong>'; for(const t of D.failed){const p=document.createElement('p');p.textContent=t;$('failed').append(p)}}
+const pick=(el,v)=>{el.value=v; if(el.selectedIndex<0)el.selectedIndex=0};
+const opt=(el,list)=>el.innerHTML=list.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+
+// Main table
+const best=AI.reduce((a,b)=>R[a].main.detection_rate>=R[b].main.detection_rate?a:b), B=R[best].main;
+$('title').textContent=`The best AI warned in time for ${pc(B.detection_rate)} of real disruptions`;
+$('lead').textContent=`That was the ${best}, with false alarms in ${pc(B.false_alarm_rate)} of normal discharges. In time means ${lo} to ${hi} ms before the disruption. ${AI.some(m=>R[m]['against best simple alarm'].useful)?'It clearly beats the simple alarms without AI':'It does not clearly beat the simple alarms without AI'}, ${AI.some(m=>R[m]['against best simple alarm'].reliable)?'and it is reliable enough':'but no model is reliable enough'} by the limits set before the results (90% detected, 10% false alarms).`;
+const bar=(v,iv,c='')=>`<div class="bar ${c}"><i style="width:${v*100}%"></i>${iv?`<b style="left:${iv[0]*100}%;width:${(iv[1]-iv[0])*100}%"></b>`:''}</div>`;
+$('main').innerHTML=`<thead><tr><th>Alarm</th><th colspan="2">Disruptions detected</th><th colspan="2">False alarms</th><th class="num">Too early</th><th class="num">Too late</th><th class="num">No alarm</th><th class="num">Middle warning</th></tr></thead><tbody>`+[...AI,...SIMPLE].map(n=>{const m=R[n].main,c=m.counts;return `<tr><th>${cap(n)}</th><td class="num">${pc(m.detection_rate)}</td><td style="width:24%">${bar(m.detection_rate,m.detection_interval)}</td><td class="num">${pc(m.false_alarm_rate)}</td><td style="width:16%">${bar(m.false_alarm_rate,m.false_alarm_interval,'f')}</td><td class="num">${c['too early']||0}</td><td class="num">${c['too late']||0}</td><td class="num">${c['no alarm']||0}</td><td class="num">${m.median_warning_ms==null?'none':m.median_warning_ms.toFixed(0)+' ms'}</td></tr>`}).join('')+'</tbody>';
+$('mainnote').textContent=`${B.disruptions} disruptive and ${B.normal} normal test discharges, from days the models never saw. The thin line is the 95% interval. The last four alarms use no AI.`;
+
+// Single discharges
+const E=D.examples; let broken=false;
+opt($('shot'),E.map((e,i)=>[i,`${e.id}, ${e.disrupted?'disrupted':'normal'}`]));
+const key=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+$('l1').innerHTML=key('var(--ink)','Measured')+key('var(--grey)','Planned');
+$('l2').innerHTML=AI.map(m=>key(COL[m],cap(m))).join('');
+const draw=()=>{const e=E[+$('shot').value], kind=broken?'broken':'clean', n=e.current.length, t=i=>e.from+i*e.step, last=Math.max(t(n-1),e.end);
+ const verdict=m=>{const a=e.alarm[kind][m]; if(a==null)return e.disrupted?'no alarm':'stayed quiet, correctly'; if(!e.disrupted)return `false alarm at ${a} ms`; const w=e.end-a; return `alarm ${w.toFixed(0)} ms before (${w<lo?'too late':w>hi?'too early':'in time'})`};
+ $('what').innerHTML=`${e.disrupted?`<b>Disrupted at ${e.end.toFixed(0)} ms.</b>`:'<b>Ended normally.</b>'} ${AI.map(m=>`${cap(m)}: ${verdict(m)}`).join('. ')}.${broken?` Failed from ${e.failure} ms: ${e.failed.join(', ')}.`:''}`;
+ const chart=(id,lines,top,ticks,extra)=>{const s=$(id),W=s.clientWidth,H=s.height.baseVal.value,L=44,Rr=12,T=24,Bm=24,x=v=>L+(v-e.from)/(last-e.from)*(W-L-Rr),y=v=>H-Bm-v/top*(H-T-Bm); s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let o=ticks.map(v=>`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('');
+  const st=last-e.from>400?100:50; for(let v=Math.ceil(e.from/st)*st;v<=last;v+=st)o+=`<text x="${x(v)}" y="${H-5}" text-anchor="middle">${v}${v+st>last?' ms':''}</text>`;
+  if(e.disrupted){const a=Math.max(e.end-hi,e.from),b=Math.max(e.end-lo,e.from); o+=`<rect x="${x(a)}" width="${x(b)-x(a)}" y="${T}" height="${H-T-Bm}" fill="var(--s1)" opacity=".1"/>`; if(extra)o+=`<text x="${x(b)-4}" y="${T-8}" text-anchor="end">In time</text>`}
+  if(broken)o+=`<line x1="${x(e.failure)}" x2="${x(last)}" y1="${H-Bm}" y2="${H-Bm}" stroke="var(--brick)" stroke-width="5"/>`+(extra?'':`<text x="${Math.max(x(e.failure)-6,L+90)}" y="${H-Bm-8}" text-anchor="end" style="fill:var(--ink)">Sensors failed</text>`);
+  o+=lines.map(([c,v])=>`<path d="${v.map((q,i)=>(i?'L':'M')+x(t(i)).toFixed(1)+' '+y(Math.min(q,top)).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`).join('');
+  if(extra){o+=`<line x1="${L}" x2="${W-Rr}" y1="${y(1)}" y2="${y(1)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${L+4}" y="${y(1)-6}">Alarm level, 1</text>`; for(const m of AI){const a=e.alarm[kind][m]; if(a!=null)o+=`<circle cx="${x(a)}" cy="${y(1)}" r="5" fill="${COL[m]}" stroke="var(--panel)" stroke-width="2"/>`}}
+  if(e.disrupted)o+=`<line x1="${x(e.end)}" x2="${x(e.end)}" y1="${T-6}" y2="${H-Bm}" stroke="var(--brick)" stroke-width="2"/>`+(extra?'':`<text x="${x(e.end)-6}" y="${T-8}" text-anchor="end" style="fill:var(--ink)">Disruption</text>`);
+  s.innerHTML=o+`<line id="${id}x" y1="${T}" y2="${H-Bm}" stroke="var(--ink)" visibility="hidden"/>`;
+  s.onpointermove=ev=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((ev.clientX-r.left-L)/(W-L-Rr)*(last-e.from))/e.step))); for(const k of['c1x','c2x']){const l=$(k); if(l){l.setAttribute('x1',x(t(i)));l.setAttribute('x2',x(t(i)));l.setAttribute('visibility','visible')}}
+   const tip=$('tip'); tip.innerHTML=`${t(i)} ms${e.disrupted?`, ${(e.end-t(i)).toFixed(0)} ms before the disruption`:''}<br>Current ${e.current[i]} kA, planned ${e.planned[i]} kA<br>`+AI.map(m=>`${cap(m)}: ${e.risk[kind][m][i].toFixed(2)}${e.risk[kind][m][i]>=2?' or more':''}`).join('<br>'); tip.style.display='block'; tip.style.left=Math.min(ev.clientX+14,innerWidth-270)+'px'; tip.style.top=Math.max(8,ev.clientY-110)+'px'};
+  s.onpointerleave=()=>{$('tip').style.display='none'; for(const k of['c1x','c2x'])$(k)?.setAttribute('visibility','hidden')}};
+ const m=Math.max(...e.current,...e.planned), step=m>800?400:m>400?200:100;
+ const ticks=[]; for(let v=0;v<=m*1.02;v+=step)ticks.push(v);
+ chart('c1',[['var(--grey)',e.planned],['var(--ink)',e.current]],m*1.05,ticks,false);
+ chart('c2',AI.map(k=>[COL[k],e.risk[kind][k]]),2,[0,1,2],true)};
+const go=k=>{$('shot').value=(+$('shot').value+k+E.length)%E.length;draw()};
+$('shot').value=Math.max(0,E.findIndex(e=>{const a=e.alarm.clean[best];return e.disrupted&&a!=null&&e.end-a>=lo&&e.end-a<=hi}));
+$('shot').onchange=draw; $('prev').onclick=()=>go(-1); $('next').onclick=()=>go(1);
+$('fail').onclick=()=>{broken=!broken; $('fail').setAttribute('aria-pressed',broken); draw()};
+const sizes=new ResizeObserver(draw); sizes.observe($('c1'));
+
+// Phase 6
+const models=AI.map(m=>[m,cap(m)]), gname=g=>Array.isArray(g)?cap(g[0]):`${g} random groups`;
+const FAULTS=['dead','frozen','noisy','intermittent','delayed'];
+if(D.phase6){const C=D.phase6.cases; opt($('m6'),models); $('m6').value=best;
+ const harm=C.flatMap(c=>AI.map(m=>c.models[m].harm)); $('lead6').textContent=`${harm.filter(Boolean).length} of ${harm.length} combinations of failure and AI model do harm. The models were trained with working sensors only. A lost reading was replaced by its training average.`;
+ const colour=(v,k)=>{const bad=k==='detection'?-v:v, a=Math.min(Math.abs(bad)/.4,1)*75; return `color-mix(in srgb,${bad>0?'#dc3c3d':'#257de0'} ${a.toFixed(0)}%,light-dark(#efefef,#383838))`};
+ const heat=()=>{const m=$('m6').value,w=$('w6').value==='1',k=$('k6').value,rows={}; for(const c of C)if(c.just_before===w)(rows[gname(c.groups)]??={})[c.fault]=c.models[m];
+  $('heat').innerHTML=`<thead><tr><th>Sensors</th>${FAULTS.map(f=>`<th style="text-align:center">${cap(f)}</th>`).join('')}</tr></thead><tbody>`+Object.entries(rows).map(([g,r])=>`<tr><th>${g}</th>${FAULTS.map(f=>{const x=r[f],v=x.change[k].change,i=x.change[k].interval;return `<td><div class="${x.harm?'harm':''}" style="background:${colour(v,k)}" title="${pc(x.detection_rate)} detected, ${pc(x.false_alarm_rate)} false alarms. Change ${pts(v)} points, 95% interval ${pts(i[0])} to ${pts(i[1])}">${pts(v)}</div></td>`}).join('')}</tr>`).join('')+'</tbody>'};
+ for(const i of['m6','w6','k6'])$(i).onchange=heat; heat()}else $('s6').remove();
+
+// Phase 7
+const WAY={zeros:'Zeros',averages:'Training averages','last value':'Last reading',linear:'Linear estimate from other sensors',network:'AI reconstruction','trained with faults':'Averages, with an AI trained on failures'};
+if(D.phase7){const C=D.phase7.cases, M=Object.keys(C[0].methods); opt($('m7'),models); $('m7').value=best;
+ opt($('f7'),C.map((c,i)=>[i,`${cap(c.fault)}: ${gname(c.groups).toLowerCase()}, ${c.just_before?'last '+lead:'whole discharge'}`])); pick($('f7'),C.findIndex(c=>c.groups===3&&c.fault==='dead'&&!c.just_before));
+ const count=M.map(k=>{const all=C.flatMap(c=>AI.map(m=>c.methods[k].models[m].works)).filter(v=>v!==null);return [k,all.filter(Boolean).length,all.length]}).filter(x=>x[0]!=='averages').sort((a,b)=>b[1]-a[1]);
+ $('lead7').textContent=count[0][2]?`Training averages are the starting point. In ${count[0][2]} cases they lost at least 5 points of detection. Of those, these methods won back enough: `+count.map(c=>`${WAY[c[0]].toLowerCase().replace('ai ','AI ').replace('an ai','an AI')} ${c[1]}`).join('; ')+'.':'With training averages, no failure cost 5 points of detection, so there was nothing to win back.';
+ const rep=()=>{const m=$('m7').value,c=C[+$('f7').value],z=D.phase7.clean[m]; const row=(n,x,w,err)=>`<tr><th>${n}</th><td class="num">${pc(x.detection_rate)}</td><td style="width:26%">${bar(x.detection_rate)}</td><td class="num">${pc(x.false_alarm_rate)}</td><td style="width:20%">${bar(x.false_alarm_rate,null,'f')}</td><td class="num">${err}</td><td>${w}</td></tr>`;
+  $('rep').innerHTML=`<thead><tr><th>Lost readings replaced by</th><th colspan="2">Disruptions detected</th><th colspan="2">False alarms</th><th class="num">Error</th><th>Works?</th></tr></thead><tbody>`+row('No failure',z,'','')+M.map(k=>{const x=c.methods[k].models[m];return row(WAY[k],x,k==='averages'?'starting point':x.works==null?'little to win back':x.works?'yes':'no',c.methods[k].error==null?'':c.methods[k].error.toFixed(2))}).join('')+'</tbody>'};
+ for(const i of['m7','f7'])$(i).onchange=rep; rep()}else $('s7').remove();
+
+// Noticing broken sensors
+if(D.phase9){const N=D.phase9,W=N.totals.test,main=N['main detector'],TEXT={nothing:'Nothing done',rules:'Simple rules','small AI':'Small AI','told at once':'Told at once'},key=c=>c.failure+(c.just_before?'|1':'|0');
+ $('lead9').textContent=`Nobody says which sensor is noisy or frozen here. Without help, ${W.nothing.harmful} of ${W.combinations} combinations did harm. With ${main==="rules"?"simple rules that notice":"a small AI that notices"} the broken sensor and an AI that fills in its readings, ${W[main].harmful} did. Being told at once would leave ${W['told at once'].harmful}.`;
+ const kinds=[...new Set(N.cases.map(key))], groups=[...new Set(N.cases.map(c=>gname(c.groups)))];
+ opt($('m9'),models); $('m9').value=best; opt($('f9'),kinds.map(k=>{const[f,b]=k.split('|');return[k,`${cap(f)}, ${b==='1'?'last '+lead:'whole discharge'}`]})); opt($('g9'),groups.map(g=>[g,g])); pick($('f9'),'noisy|0'); pick($('g9'),'3 random groups');
+ const show=()=>{const m=$('m9').value,c=N.cases.find(c=>key(c)===$('f9').value&&gname(c.groups)===$('g9').value),z=N.clean[m]; const row=(n,d,f,s,h)=>`<tr><th>${n}</th><td class="num">${pc(d)}</td><td style="width:26%">${bar(d)}</td><td class="num">${pc(f)}</td><td style="width:20%">${bar(f,null,'f')}</td><td class="num">${s}</td><td>${h}</td></tr>`;
+  $('watch').innerHTML=`<thead><tr><th>Broken sensors</th><th colspan="2">Disruptions detected</th><th colspan="2">False alarms</th><th class="num">Found</th><th>Harm?</th></tr></thead><tbody>`+row('No failure',z.detection_rate,z.false_alarm_rate,'','')+Object.entries(c.ways).map(([w,e])=>{const[d,f,h]=e.models[m];return row(TEXT[w],d,f,e.found==null?'':pc(e.found),h?'yes':'no')}).join('')+'</tbody>'};
+ for(const i of['m9','f9','g9'])$(i).onchange=show; show()}else $('s9').remove();
+
+$('parts').innerHTML='<thead><tr><th>Part</th><th class="num">Days</th><th class="num">Disruptive</th><th class="num">Normal</th></tr></thead><tbody>'+Object.entries(P.discharges).map(([n,v])=>`<tr><th>${cap(n)}</th><td class="num">${v.days}</td><td class="num">${v.disruptive}</td><td class="num">${v.normal}</td></tr>`).join('')+'</tbody>';
+$('left').textContent='Left out: '+Object.entries(P['left out']).map(([w,n])=>`${n} ${w}`).join(', ')+'.';
+$('settings').textContent=JSON.stringify(P.config,null,1).replace(/\[\s+/g,'[').replace(/,\s+(?=[\d.]+[,\]\s])/g,', ').replace(/\s+\]/g,']');
+}
+</script>
+</body>
+</html>

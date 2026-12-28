@@ -1,0 +1,1914 @@
+{
+ "run": "decffe718d68",
+ "config": {
+  "name": "main",
+  "data": "data",
+  "shares": [
+   0.6,
+   0.2,
+   0.2
+  ],
+  "split_seed": 0,
+  "model_seeds": [
+   0,
+   1,
+   2
+  ],
+  "allowed_false_alarms": 0.1,
+  "allowed_wrong_flags": 0.05,
+  "min_warning": 0.03,
+  "max_warning": 0.1,
+  "other_min_warnings": [
+   0.005,
+   0.01,
+   0.02,
+   0.05
+  ],
+  "fault_lead": 0.1,
+  "several_groups": [
+   2,
+   3,
+   5
+  ],
+  "resamples": 2000
+ },
+ "discharges": {
+  "train": {
+   "days": 359,
+   "disruptive": 2081,
+   "normal": 490
+  },
+  "validation": {
+   "days": 119,
+   "disruptive": 760,
+   "normal": 139
+  },
+  "test": {
+   "days": 119,
+   "disruptive": 635,
+   "normal": 143
+  }
+ },
+ "left out": {
+  "unclear (ends partly fast, partly slowly)": 741,
+  "too small or short": 6,
+  "unclear (no plasma current on record)": 5,
+  "no planned current on record": 25
+ },
+ "best simple alarm": "random",
+ "results": {
+  "logistic regression": {
+   "main": {
+    "threshold": 0.8267652988433839,
+    "detected": 78,
+    "disruptions": 635,
+    "detection_rate": 0.12283464566929134,
+    "detection_interval": [
+     0.09954795872325035,
+     0.15065724737154748
+    ],
+    "false_alarms": 19,
+    "normal": 143,
+    "false_alarm_rate": 0.13286713286713286,
+    "false_alarm_interval": [
+     0.08673738524616004,
+     0.1982057037156562
+    ],
+    "missed": 557,
+    "counts": {
+     "no alarm": 108,
+     "too late": 425,
+     "detected": 78,
+     "correctly quiet": 124,
+     "false alarm": 19,
+     "too early": 24
+    },
+    "median_warning_ms": 60.175000000000004,
+    "warning_quarter_ms": [
+     44.750000000000014,
+     75.40000000000002
+    ]
+   },
+   "any warning up to 100 ms": {
+    "5": {
+     "threshold": 0.8267652988433839,
+     "detected": 163,
+     "disruptions": 635,
+     "detection_rate": 0.2566929133858268,
+     "detection_interval": [
+      0.22425223777446301,
+      0.29205968014472805
+     ],
+     "false_alarms": 19,
+     "normal": 143,
+     "false_alarm_rate": 0.13286713286713286,
+     "false_alarm_interval": [
+      0.08673738524616004,
+      0.1982057037156562
+     ],
+     "missed": 472,
+     "counts": {
+      "no alarm": 108,
+      "too late": 340,
+      "detected": 163,
+      "correctly quiet": 124,
+      "false alarm": 19,
+      "too early": 24
+     },
+     "median_warning_ms": 27.89999999999998,
+     "warning_quarter_ms": [
+      12.250000000000039,
+      60.04999999999999
+     ]
+    },
+    "10": {
+     "threshold": 0.8267652988433839,
+     "detected": 133,
+     "disruptions": 635,
+     "detection_rate": 0.2094488188976378,
+     "detection_interval": [
+      0.1795935406175093,
+      0.24279836136366068
+     ],
+     "false_alarms": 19,
+     "normal": 143,
+     "false_alarm_rate": 0.13286713286713286,
+     "false_alarm_interval": [
+      0.08673738524616004,
+      0.1982057037156562
+     ],
+     "missed": 502,
+     "counts": {
+      "no alarm": 108,
+      "too late": 370,
+      "detected": 133,
+      "correctly quiet": 124,
+      "false alarm": 19,
+      "too early": 24
+     },
+     "median_warning_ms": 40.500000000000036,
+     "warning_quarter_ms": [
+      20.350000000000033,
+      64.25000000000003
+     ]
+    },
+    "20": {
+     "threshold": 0.8267652988433839,
+     "detected": 100,
+     "disruptions": 635,
+     "detection_rate": 0.15748031496062992,
+     "detection_interval": [
+      0.13121909572119012,
+      0.18786078872815656
+     ],
+     "false_alarms": 19,
+     "normal": 143,
+     "false_alarm_rate": 0.13286713286713286,
+     "false_alarm_interval": [
+      0.08673738524616004,
+      0.1982057037156562
+     ],
+     "missed": 535,
+     "counts": {
+      "no alarm": 108,
+      "too late": 403,
+      "detected": 100,
+      "correctly quiet": 124,
+      "false alarm": 19,
+      "too early": 24
+     },
+     "median_warning_ms": 52.05000000000001,
+     "warning_quarter_ms": [
+      31.75,
+      69.19999999999999
+     ]
+    },
+    "50": {
+     "threshold": 0.8267652988433839,
+     "detected": 52,
+     "disruptions": 635,
+     "detection_rate": 0.08188976377952756,
+     "detection_interval": [
+      0.0629933297487519,
+      0.10581452919976096
+     ],
+     "false_alarms": 19,
+     "normal": 143,
+     "false_alarm_rate": 0.13286713286713286,
+     "false_alarm_interval": [
+      0.08673738524616004,
+      0.1982057037156562
+     ],
+     "missed": 583,
+     "counts": {
+      "no alarm": 108,
+      "too late": 451,
+      "correctly quiet": 124,
+      "detected": 52,
+      "false alarm": 19,
+      "too early": 24
+     },
+     "median_warning_ms": 68.92500000000001,
+     "warning_quarter_ms": [
+      60.20000000000003,
+      84.65
+     ]
+    }
+   },
+   "no upper limit": {
+    "threshold": 0.8267652988433839,
+    "detected": 102,
+    "disruptions": 635,
+    "detection_rate": 0.16062992125984252,
+    "detection_interval": [
+     0.13412403222530142,
+     0.19121718661991333
+    ],
+    "false_alarms": 19,
+    "normal": 143,
+    "false_alarm_rate": 0.13286713286713286,
+    "false_alarm_interval": [
+     0.08673738524616004,
+     0.1982057037156562
+    ],
+    "missed": 533,
+    "counts": {
+     "no alarm": 108,
+     "too late": 425,
+     "detected": 102,
+     "correctly quiet": 124,
+     "false alarm": 19
+    },
+    "median_warning_ms": 67.75,
+    "warning_quarter_ms": [
+     49.35000000000001,
+     95.09999999999997
+    ]
+   },
+   "other seeds": [
+    {
+     "seed": 0,
+     "detection_rate": 0.12283464566929134,
+     "false_alarm_rate": 0.13286713286713286,
+     "median_warning_ms": 60.175000000000004
+    },
+    {
+     "seed": 1,
+     "detection_rate": 0.12283464566929134,
+     "false_alarm_rate": 0.13286713286713286,
+     "median_warning_ms": 60.175000000000004
+    },
+    {
+     "seed": 2,
+     "detection_rate": 0.12283464566929134,
+     "false_alarm_rate": 0.13286713286713286,
+     "median_warning_ms": 60.175000000000004
+    }
+   ],
+   "curve": [
+    [
+     0.006993006993006993,
+     0.02047244094488189
+    ],
+    [
+     0.013986013986013986,
+     0.02047244094488189
+    ],
+    [
+     0.04895104895104895,
+     0.050393700787401574
+    ],
+    [
+     0.0979020979020979,
+     0.09606299212598425
+    ],
+    [
+     0.14685314685314685,
+     0.13070866141732285
+    ],
+    [
+     0.1958041958041958,
+     0.16692913385826771
+    ],
+    [
+     0.2937062937062937,
+     0.2283464566929134
+    ],
+    [
+     0.3986013986013986,
+     0.2929133858267717
+    ],
+    [
+     0.4965034965034965,
+     0.34960629921259845
+    ],
+    [
+     0.6993006993006993,
+     0.3905511811023622
+    ],
+    [
+     0.8951048951048951,
+     0.2614173228346457
+    ]
+   ],
+   "shuffled answers": {
+    "threshold": 0.24116632342338565,
+    "detected": 0,
+    "disruptions": 635,
+    "detection_rate": 0.0,
+    "detection_interval": [
+     0.0,
+     0.0060131646559428865
+    ],
+    "false_alarms": 14,
+    "normal": 143,
+    "false_alarm_rate": 0.0979020979020979,
+    "false_alarm_interval": [
+     0.059216706268250326,
+     0.1576257244994531
+    ],
+    "missed": 635,
+    "counts": {
+     "no alarm": 635,
+     "correctly quiet": 129,
+     "false alarm": 14
+    },
+    "median_warning_ms": null,
+    "warning_quarter_ms": null,
+    "against random alarm": {
+     "detection": {
+      "change": -0.012598425196850394,
+      "interval": [
+       -0.02269374914042085,
+       -0.00452471651311127
+      ]
+     },
+     "false_alarms": {
+      "change": 0.0,
+      "interval": [
+       -0.07692307692307693,
+       0.08784189189189187
+      ]
+     }
+    }
+   },
+   "checks": {
+    "replayed discharges": 40,
+    "looks ahead": false,
+    "skill from shuffled answers": false
+   },
+   "against best simple alarm": {
+    "detection": {
+     "change": 0.11023622047244094,
+     "interval": [
+      0.07248314535546825,
+      0.14664840300117296
+     ]
+    },
+    "false_alarms": {
+     "change": 0.03496503496503497,
+     "interval": [
+      -0.04828424329501916,
+      0.12430069930069908
+     ]
+    },
+    "useful": true,
+    "reliable": false
+   }
+  },
+  "boosted trees": {
+   "main": {
+    "threshold": 0.9076744914054872,
+    "detected": 165,
+    "disruptions": 635,
+    "detection_rate": 0.25984251968503935,
+    "detection_interval": [
+     0.22724894651055844,
+     0.29532430580450064
+    ],
+    "false_alarms": 18,
+    "normal": 143,
+    "false_alarm_rate": 0.1258741258741259,
+    "false_alarm_interval": [
+     0.08112491007052355,
+     0.19019804725247014
+    ],
+    "missed": 470,
+    "counts": {
+     "no alarm": 71,
+     "too late": 375,
+     "detected": 165,
+     "correctly quiet": 125,
+     "too early": 24,
+     "false alarm": 18
+    },
+    "median_warning_ms": 58.400000000000006,
+    "warning_quarter_ms": [
+     42.300000000000004,
+     75.55000000000001
+    ]
+   },
+   "any warning up to 100 ms": {
+    "5": {
+     "threshold": 0.9076744914054872,
+     "detected": 279,
+     "disruptions": 635,
+     "detection_rate": 0.4393700787401575,
+     "detection_interval": [
+      0.401246739327198,
+      0.47822257355234143
+     ],
+     "false_alarms": 18,
+     "normal": 143,
+     "false_alarm_rate": 0.1258741258741259,
+     "false_alarm_interval": [
+      0.08112491007052355,
+      0.19019804725247014
+     ],
+     "missed": 356,
+     "counts": {
+      "no alarm": 71,
+      "too late": 261,
+      "detected": 279,
+      "correctly quiet": 125,
+      "too early": 24,
+      "false alarm": 18
+     },
+     "median_warning_ms": 37.8,
+     "warning_quarter_ms": [
+      17.299999999999983,
+      64.05
+     ]
+    },
+    "10": {
+     "threshold": 0.9076744914054872,
+     "detected": 243,
+     "disruptions": 635,
+     "detection_rate": 0.3826771653543307,
+     "detection_interval": [
+      0.34568623091814443,
+      0.4210790628357696
+     ],
+     "false_alarms": 18,
+     "normal": 143,
+     "false_alarm_rate": 0.1258741258741259,
+     "false_alarm_interval": [
+      0.08112491007052355,
+      0.19019804725247014
+     ],
+     "missed": 392,
+     "counts": {
+      "no alarm": 71,
+      "too late": 297,
+      "detected": 243,
+      "correctly quiet": 125,
+      "too early": 24,
+      "false alarm": 18
+     },
+     "median_warning_ms": 44.20000000000002,
+     "warning_quarter_ms": [
+      24.400000000000034,
+      66.1
+     ]
+    },
+    "20": {
+     "threshold": 0.9076744914054872,
+     "detected": 198,
+     "disruptions": 635,
+     "detection_rate": 0.31181102362204727,
+     "detection_interval": [
+      0.27700359019968557,
+      0.34888167964719685
+     ],
+     "false_alarms": 18,
+     "normal": 143,
+     "false_alarm_rate": 0.1258741258741259,
+     "false_alarm_interval": [
+      0.08112491007052355,
+      0.19019804725247014
+     ],
+     "missed": 437,
+     "counts": {
+      "no alarm": 71,
+      "too late": 342,
+      "detected": 198,
+      "correctly quiet": 125,
+      "too early": 24,
+      "false alarm": 18
+     },
+     "median_warning_ms": 53.675000000000026,
+     "warning_quarter_ms": [
+      34.40000000000004,
+      71.25000000000001
+     ]
+    },
+    "50": {
+     "threshold": 0.9076744914054872,
+     "detected": 107,
+     "disruptions": 635,
+     "detection_rate": 0.16850393700787403,
+     "detection_interval": [
+      0.14140294683571092,
+      0.19959160799917405
+     ],
+     "false_alarms": 18,
+     "normal": 143,
+     "false_alarm_rate": 0.1258741258741259,
+     "false_alarm_interval": [
+      0.08112491007052355,
+      0.19019804725247014
+     ],
+     "missed": 528,
+     "counts": {
+      "no alarm": 71,
+      "too late": 433,
+      "correctly quiet": 125,
+      "detected": 107,
+      "too early": 24,
+      "false alarm": 18
+     },
+     "median_warning_ms": 70.20000000000005,
+     "warning_quarter_ms": [
+      59.400000000000006,
+      83.44999999999997
+     ]
+    }
+   },
+   "no upper limit": {
+    "threshold": 0.9076744914054872,
+    "detected": 189,
+    "disruptions": 635,
+    "detection_rate": 0.29763779527559053,
+    "detection_interval": [
+     0.26337886634300034,
+     0.3343303987224756
+    ],
+    "false_alarms": 18,
+    "normal": 143,
+    "false_alarm_rate": 0.1258741258741259,
+    "false_alarm_interval": [
+     0.08112491007052355,
+     0.19019804725247014
+    ],
+    "missed": 446,
+    "counts": {
+     "no alarm": 71,
+     "too late": 375,
+     "detected": 189,
+     "correctly quiet": 125,
+     "false alarm": 18
+    },
+    "median_warning_ms": 63.20000000000003,
+    "warning_quarter_ms": [
+     46.65000000000003,
+     84.2
+    ]
+   },
+   "other seeds": [
+    {
+     "seed": 0,
+     "detection_rate": 0.25984251968503935,
+     "false_alarm_rate": 0.1258741258741259,
+     "median_warning_ms": 58.400000000000006
+    },
+    {
+     "seed": 1,
+     "detection_rate": 0.2551181102362205,
+     "false_alarm_rate": 0.09090909090909091,
+     "median_warning_ms": 60.6
+    },
+    {
+     "seed": 2,
+     "detection_rate": 0.24251968503937008,
+     "false_alarm_rate": 0.0979020979020979,
+     "median_warning_ms": 59.95000000000002
+    }
+   ],
+   "curve": [
+    [
+     0.006993006993006993,
+     0.05511811023622047
+    ],
+    [
+     0.013986013986013986,
+     0.11811023622047244
+    ],
+    [
+     0.04895104895104895,
+     0.17795275590551182
+    ],
+    [
+     0.0979020979020979,
+     0.2409448818897638
+    ],
+    [
+     0.14685314685314685,
+     0.27874015748031494
+    ],
+    [
+     0.1958041958041958,
+     0.32755905511811023
+    ],
+    [
+     0.2937062937062937,
+     0.38110236220472443
+    ],
+    [
+     0.3986013986013986,
+     0.44251968503937006
+    ],
+    [
+     0.4965034965034965,
+     0.48503937007874015
+    ],
+    [
+     0.6993006993006993,
+     0.44251968503937006
+    ],
+    [
+     0.8951048951048951,
+     0.27874015748031494
+    ]
+   ],
+   "shuffled answers": {
+    "threshold": 0.20268213748931888,
+    "detected": 5,
+    "disruptions": 635,
+    "detection_rate": 0.007874015748031496,
+    "detection_interval": [
+     0.0033678631586574258,
+     0.018298637486955652
+    ],
+    "false_alarms": 26,
+    "normal": 143,
+    "false_alarm_rate": 0.18181818181818182,
+    "false_alarm_interval": [
+     0.1272059763555255,
+     0.2530780340780486
+    ],
+    "missed": 630,
+    "counts": {
+     "no alarm": 621,
+     "correctly quiet": 117,
+     "false alarm": 26,
+     "too early": 8,
+     "too late": 1,
+     "detected": 5
+    },
+    "median_warning_ms": 55.199999999999974,
+    "warning_quarter_ms": [
+     48.750000000000014,
+     87.95
+    ],
+    "against random alarm": {
+     "detection": {
+      "change": -0.004724409448818898,
+      "interval": [
+       -0.016026284109149275,
+       0.006118101513903475
+      ]
+     },
+     "false_alarms": {
+      "change": 0.08391608391608392,
+      "interval": [
+       -0.014407564857205145,
+       0.19469722268603548
+      ]
+     }
+    }
+   },
+   "checks": {
+    "replayed discharges": 40,
+    "looks ahead": false,
+    "skill from shuffled answers": false
+   },
+   "against best simple alarm": {
+    "detection": {
+     "change": 0.247244094488189,
+     "interval": [
+      0.20127770211085402,
+      0.28798900440923825
+     ]
+    },
+    "false_alarms": {
+     "change": 0.027972027972027972,
+     "interval": [
+      -0.04054328718962866,
+      0.10204885103647754
+     ]
+    },
+    "useful": true,
+    "reliable": false
+   }
+  },
+  "recurrent network": {
+   "main": {
+    "threshold": 0.8341837103734013,
+    "detected": 140,
+    "disruptions": 635,
+    "detection_rate": 0.2204724409448819,
+    "detection_interval": [
+     0.18996207871855314,
+     0.25434449364815503
+    ],
+    "false_alarms": 20,
+    "normal": 143,
+    "false_alarm_rate": 0.13986013986013987,
+    "false_alarm_interval": [
+     0.09239695494701658,
+     0.20616626565362223
+    ],
+    "missed": 495,
+    "counts": {
+     "no alarm": 84,
+     "too late": 388,
+     "detected": 140,
+     "correctly quiet": 123,
+     "false alarm": 20,
+     "too early": 23
+    },
+    "median_warning_ms": 46.82500000000002,
+    "warning_quarter_ms": [
+     37.8,
+     65.05
+    ]
+   },
+   "any warning up to 100 ms": {
+    "5": {
+     "threshold": 0.8341837103734013,
+     "detected": 252,
+     "disruptions": 635,
+     "detection_rate": 0.3968503937007874,
+     "detection_interval": [
+      0.3595273130486859,
+      0.4354139854866345
+     ],
+     "false_alarms": 20,
+     "normal": 143,
+     "false_alarm_rate": 0.13986013986013987,
+     "false_alarm_interval": [
+      0.09239695494701658,
+      0.20616626565362223
+     ],
+     "missed": 383,
+     "counts": {
+      "no alarm": 84,
+      "too late": 276,
+      "detected": 252,
+      "correctly quiet": 123,
+      "false alarm": 20,
+      "too early": 23
+     },
+     "median_warning_ms": 33.100000000000016,
+     "warning_quarter_ms": [
+      13.600000000000001,
+      49.65000000000003
+     ]
+    },
+    "10": {
+     "threshold": 0.8341837103734013,
+     "detected": 211,
+     "disruptions": 635,
+     "detection_rate": 0.33228346456692914,
+     "detection_interval": [
+      0.29675206302586365,
+      0.3698318803941612
+     ],
+     "false_alarms": 20,
+     "normal": 143,
+     "false_alarm_rate": 0.13986013986013987,
+     "false_alarm_interval": [
+      0.09239695494701658,
+      0.20616626565362223
+     ],
+     "missed": 424,
+     "counts": {
+      "no alarm": 84,
+      "too late": 317,
+      "detected": 211,
+      "correctly quiet": 123,
+      "false alarm": 20,
+      "too early": 23
+     },
+     "median_warning_ms": 37.799999999999976,
+     "warning_quarter_ms": [
+      22.799999999999986,
+      54.64999999999998
+     ]
+    },
+    "20": {
+     "threshold": 0.8341837103734013,
+     "detected": 169,
+     "disruptions": 635,
+     "detection_rate": 0.26614173228346455,
+     "detection_interval": [
+      0.2332491189590769,
+      0.3018468021477183
+     ],
+     "false_alarms": 20,
+     "normal": 143,
+     "false_alarm_rate": 0.13986013986013987,
+     "false_alarm_interval": [
+      0.09239695494701658,
+      0.20616626565362223
+     ],
+     "missed": 466,
+     "counts": {
+      "no alarm": 84,
+      "too late": 359,
+      "detected": 169,
+      "correctly quiet": 123,
+      "false alarm": 20,
+      "too early": 23
+     },
+     "median_warning_ms": 43.59999999999997,
+     "warning_quarter_ms": [
+      33.00000000000003,
+      61.05000000000005
+     ]
+    },
+    "50": {
+     "threshold": 0.8341837103734013,
+     "detected": 62,
+     "disruptions": 635,
+     "detection_rate": 0.09763779527559055,
+     "detection_interval": [
+      0.07691333233375007,
+      0.12320119859410317
+     ],
+     "false_alarms": 20,
+     "normal": 143,
+     "false_alarm_rate": 0.13986013986013987,
+     "false_alarm_interval": [
+      0.09239695494701658,
+      0.20616626565362223
+     ],
+     "missed": 573,
+     "counts": {
+      "no alarm": 84,
+      "too late": 466,
+      "correctly quiet": 123,
+      "detected": 62,
+      "false alarm": 20,
+      "too early": 23
+     },
+     "median_warning_ms": 68.8,
+     "warning_quarter_ms": [
+      59.30000000000002,
+      78.24999999999999
+     ]
+    }
+   },
+   "no upper limit": {
+    "threshold": 0.8341837103734013,
+    "detected": 163,
+    "disruptions": 635,
+    "detection_rate": 0.2566929133858268,
+    "detection_interval": [
+     0.22425223777446301,
+     0.29205968014472805
+    ],
+    "false_alarms": 20,
+    "normal": 143,
+    "false_alarm_rate": 0.13986013986013987,
+    "false_alarm_interval": [
+     0.09239695494701658,
+     0.20616626565362223
+    ],
+    "missed": 472,
+    "counts": {
+     "no alarm": 84,
+     "too late": 388,
+     "detected": 163,
+     "correctly quiet": 123,
+     "false alarm": 20
+    },
+    "median_warning_ms": 51.700000000000024,
+    "warning_quarter_ms": [
+     40.099999999999966,
+     77.39999999999996
+    ]
+   },
+   "other seeds": [
+    {
+     "seed": 0,
+     "detection_rate": 0.2204724409448819,
+     "false_alarm_rate": 0.13986013986013987,
+     "median_warning_ms": 46.82500000000002
+    },
+    {
+     "seed": 1,
+     "detection_rate": 0.1732283464566929,
+     "false_alarm_rate": 0.0979020979020979,
+     "median_warning_ms": 54.77499999999999
+    },
+    {
+     "seed": 2,
+     "detection_rate": 0.2047244094488189,
+     "false_alarm_rate": 0.13286713286713286,
+     "median_warning_ms": 58.150000000000006
+    }
+   ],
+   "curve": [
+    [
+     0.006993006993006993,
+     0.015748031496062992
+    ],
+    [
+     0.013986013986013986,
+     0.026771653543307086
+    ],
+    [
+     0.04895104895104895,
+     0.06929133858267716
+    ],
+    [
+     0.0979020979020979,
+     0.1826771653543307
+    ],
+    [
+     0.14685314685314685,
+     0.2220472440944882
+    ],
+    [
+     0.1958041958041958,
+     0.24251968503937008
+    ],
+    [
+     0.2937062937062937,
+     0.32598425196850395
+    ],
+    [
+     0.3986013986013986,
+     0.4015748031496063
+    ],
+    [
+     0.4965034965034965,
+     0.4220472440944882
+    ],
+    [
+     0.6993006993006993,
+     0.3590551181102362
+    ],
+    [
+     0.8951048951048951,
+     0.1889763779527559
+    ]
+   ],
+   "shuffled answers": {
+    "threshold": 0.26702700409279145,
+    "detected": 3,
+    "disruptions": 635,
+    "detection_rate": 0.004724409448818898,
+    "detection_interval": [
+     0.0016079989504574664,
+     0.013797167299287535
+    ],
+    "false_alarms": 10,
+    "normal": 143,
+    "false_alarm_rate": 0.06993006993006994,
+    "false_alarm_interval": [
+     0.038425096424532804,
+     0.12393680778788047
+    ],
+    "missed": 632,
+    "counts": {
+     "no alarm": 630,
+     "correctly quiet": 133,
+     "false alarm": 10,
+     "too early": 1,
+     "too late": 1,
+     "detected": 3
+    },
+    "median_warning_ms": 50.35000000000001,
+    "warning_quarter_ms": [
+     34.8,
+     75.25000000000004
+    ],
+    "against random alarm": {
+     "detection": {
+      "change": -0.007874015748031496,
+      "interval": [
+       -0.019516069517729974,
+       0.003788415588695643
+      ]
+     },
+     "false_alarms": {
+      "change": -0.027972027972027972,
+      "interval": [
+       -0.1,
+       0.046884227362204677
+      ]
+     }
+    }
+   },
+   "checks": {
+    "replayed discharges": 40,
+    "looks ahead": false,
+    "skill from shuffled answers": false
+   },
+   "against best simple alarm": {
+    "detection": {
+     "change": 0.2078740157480315,
+     "interval": [
+      0.167911689316632,
+      0.2458793679797164
+     ]
+    },
+    "false_alarms": {
+     "change": 0.04195804195804196,
+     "interval": [
+      -0.028308625336927223,
+      0.11643835616438356
+     ]
+    },
+    "useful": true,
+    "reliable": false
+   }
+  },
+  "always on": {
+   "main": {
+    "threshold": 0.5,
+    "detected": 7,
+    "disruptions": 635,
+    "detection_rate": 0.011023622047244094,
+    "detection_interval": [
+     0.00534988996587449,
+     0.022577945075606662
+    ],
+    "false_alarms": 143,
+    "normal": 143,
+    "false_alarm_rate": 1.0,
+    "false_alarm_interval": [
+     0.9738394121758124,
+     1.0
+    ],
+    "missed": 628,
+    "counts": {
+     "too early": 628,
+     "false alarm": 143,
+     "detected": 7
+    },
+    "median_warning_ms": 93.75,
+    "warning_quarter_ms": [
+     71.44999999999999,
+     99.3
+    ]
+   },
+   "any warning up to 100 ms": {
+    "5": {
+     "threshold": 0.5,
+     "detected": 7,
+     "disruptions": 635,
+     "detection_rate": 0.011023622047244094,
+     "detection_interval": [
+      0.00534988996587449,
+      0.022577945075606662
+     ],
+     "false_alarms": 143,
+     "normal": 143,
+     "false_alarm_rate": 1.0,
+     "false_alarm_interval": [
+      0.9738394121758124,
+      1.0
+     ],
+     "missed": 628,
+     "counts": {
+      "too early": 628,
+      "false alarm": 143,
+      "detected": 7
+     },
+     "median_warning_ms": 93.75,
+     "warning_quarter_ms": [
+      71.44999999999999,
+      99.3
+     ]
+    },
+    "10": {
+     "threshold": 0.5,
+     "detected": 7,
+     "disruptions": 635,
+     "detection_rate": 0.011023622047244094,
+     "detection_interval": [
+      0.00534988996587449,
+      0.022577945075606662
+     ],
+     "false_alarms": 143,
+     "normal": 143,
+     "false_alarm_rate": 1.0,
+     "false_alarm_interval": [
+      0.9738394121758124,
+      1.0
+     ],
+     "missed": 628,
+     "counts": {
+      "too early": 628,
+      "false alarm": 143,
+      "detected": 7
+     },
+     "median_warning_ms": 93.75,
+     "warning_quarter_ms": [
+      71.44999999999999,
+      99.3
+     ]
+    },
+    "20": {
+     "threshold": 0.5,
+     "detected": 7,
+     "disruptions": 635,
+     "detection_rate": 0.011023622047244094,
+     "detection_interval": [
+      0.00534988996587449,
+      0.022577945075606662
+     ],
+     "false_alarms": 143,
+     "normal": 143,
+     "false_alarm_rate": 1.0,
+     "false_alarm_interval": [
+      0.9738394121758124,
+      1.0
+     ],
+     "missed": 628,
+     "counts": {
+      "too early": 628,
+      "false alarm": 143,
+      "detected": 7
+     },
+     "median_warning_ms": 93.75,
+     "warning_quarter_ms": [
+      71.44999999999999,
+      99.3
+     ]
+    },
+    "50": {
+     "threshold": 0.5,
+     "detected": 7,
+     "disruptions": 635,
+     "detection_rate": 0.011023622047244094,
+     "detection_interval": [
+      0.00534988996587449,
+      0.022577945075606662
+     ],
+     "false_alarms": 143,
+     "normal": 143,
+     "false_alarm_rate": 1.0,
+     "false_alarm_interval": [
+      0.9738394121758124,
+      1.0
+     ],
+     "missed": 628,
+     "counts": {
+      "too early": 628,
+      "false alarm": 143,
+      "detected": 7
+     },
+     "median_warning_ms": 93.75,
+     "warning_quarter_ms": [
+      71.44999999999999,
+      99.3
+     ]
+    }
+   },
+   "no upper limit": {
+    "threshold": 0.5,
+    "detected": 635,
+    "disruptions": 635,
+    "detection_rate": 1.0,
+    "detection_interval": [
+     0.9939868353440571,
+     1.0
+    ],
+    "false_alarms": 143,
+    "normal": 143,
+    "false_alarm_rate": 1.0,
+    "false_alarm_interval": [
+     0.9738394121758124,
+     1.0
+    ],
+    "missed": 0,
+    "counts": {
+     "detected": 635,
+     "false alarm": 143
+    },
+    "median_warning_ms": 338.15000000000003,
+    "warning_quarter_ms": [
+     274.34999999999997,
+     395.3
+    ]
+   },
+   "other seeds": [
+    {
+     "seed": 0,
+     "detection_rate": 0.011023622047244094,
+     "false_alarm_rate": 1.0,
+     "median_warning_ms": 93.75
+    }
+   ],
+   "curve": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "clock": {
+   "main": {
+    "threshold": 0.6550000000000001,
+    "detected": 0,
+    "disruptions": 635,
+    "detection_rate": 0.0,
+    "detection_interval": [
+     0.0,
+     0.0060131646559428865
+    ],
+    "false_alarms": 14,
+    "normal": 143,
+    "false_alarm_rate": 0.0979020979020979,
+    "false_alarm_interval": [
+     0.059216706268250326,
+     0.1576257244994531
+    ],
+    "missed": 635,
+    "counts": {
+     "no alarm": 635,
+     "correctly quiet": 129,
+     "false alarm": 14
+    },
+    "median_warning_ms": null,
+    "warning_quarter_ms": null
+   },
+   "any warning up to 100 ms": {
+    "5": {
+     "threshold": 0.6550000000000001,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 129,
+      "false alarm": 14
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    },
+    "10": {
+     "threshold": 0.6550000000000001,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 129,
+      "false alarm": 14
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    },
+    "20": {
+     "threshold": 0.6550000000000001,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 129,
+      "false alarm": 14
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    },
+    "50": {
+     "threshold": 0.6550000000000001,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 129,
+      "false alarm": 14
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    }
+   },
+   "no upper limit": {
+    "threshold": 0.6550000000000001,
+    "detected": 0,
+    "disruptions": 635,
+    "detection_rate": 0.0,
+    "detection_interval": [
+     0.0,
+     0.0060131646559428865
+    ],
+    "false_alarms": 14,
+    "normal": 143,
+    "false_alarm_rate": 0.0979020979020979,
+    "false_alarm_interval": [
+     0.059216706268250326,
+     0.1576257244994531
+    ],
+    "missed": 635,
+    "counts": {
+     "no alarm": 635,
+     "correctly quiet": 129,
+     "false alarm": 14
+    },
+    "median_warning_ms": null,
+    "warning_quarter_ms": null
+   },
+   "other seeds": [
+    {
+     "seed": 0,
+     "detection_rate": 0.0,
+     "false_alarm_rate": 0.0979020979020979,
+     "median_warning_ms": null
+    }
+   ],
+   "curve": [
+    [
+     0.006993006993006993,
+     0.0
+    ],
+    [
+     0.013986013986013986,
+     0.0
+    ],
+    [
+     0.04895104895104895,
+     0.0
+    ],
+    [
+     0.0979020979020979,
+     0.0
+    ],
+    [
+     0.14685314685314685,
+     0.0
+    ],
+    [
+     0.1958041958041958,
+     0.0015748031496062992
+    ],
+    [
+     0.2937062937062937,
+     0.0031496062992125984
+    ],
+    [
+     0.3986013986013986,
+     0.03464566929133858
+    ],
+    [
+     0.4965034965034965,
+     0.048818897637795275
+    ],
+    [
+     0.6923076923076923,
+     0.05669291338582677
+    ],
+    [
+     0.8951048951048951,
+     0.2188976377952756
+    ]
+   ]
+  },
+  "random": {
+   "main": {
+    "threshold": 0.9998407520139835,
+    "detected": 8,
+    "disruptions": 635,
+    "detection_rate": 0.012598425196850394,
+    "detection_interval": [
+     0.006397343635434729,
+     0.02466115860398046
+    ],
+    "false_alarms": 14,
+    "normal": 143,
+    "false_alarm_rate": 0.0979020979020979,
+    "false_alarm_interval": [
+     0.059216706268250326,
+     0.1576257244994531
+    ],
+    "missed": 627,
+    "counts": {
+     "no alarm": 602,
+     "correctly quiet": 129,
+     "too early": 19,
+     "detected": 8,
+     "too late": 6,
+     "false alarm": 14
+    },
+    "median_warning_ms": 69.62499999999999,
+    "warning_quarter_ms": [
+     41.19999999999996,
+     80.94999999999999
+    ]
+   },
+   "any warning up to 100 ms": {
+    "5": {
+     "threshold": 0.9998407520139835,
+     "detected": 12,
+     "disruptions": 635,
+     "detection_rate": 0.01889763779527559,
+     "detection_interval": [
+      0.01084269400501669,
+      0.032738477026134645
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 623,
+     "counts": {
+      "no alarm": 602,
+      "correctly quiet": 129,
+      "too early": 19,
+      "detected": 12,
+      "false alarm": 14,
+      "too late": 2
+     },
+     "median_warning_ms": 39.22499999999998,
+     "warning_quarter_ms": [
+      22.650000000000002,
+      70.99999999999996
+     ]
+    },
+    "10": {
+     "threshold": 0.9998407520139835,
+     "detected": 12,
+     "disruptions": 635,
+     "detection_rate": 0.01889763779527559,
+     "detection_interval": [
+      0.01084269400501669,
+      0.032738477026134645
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 623,
+     "counts": {
+      "no alarm": 602,
+      "correctly quiet": 129,
+      "too early": 19,
+      "detected": 12,
+      "false alarm": 14,
+      "too late": 2
+     },
+     "median_warning_ms": 39.22499999999998,
+     "warning_quarter_ms": [
+      22.650000000000002,
+      70.99999999999996
+     ]
+    },
+    "20": {
+     "threshold": 0.9998407520139835,
+     "detected": 9,
+     "disruptions": 635,
+     "detection_rate": 0.014173228346456693,
+     "detection_interval": [
+      0.007474171428431839,
+      0.026714998008917384
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 626,
+     "counts": {
+      "no alarm": 602,
+      "correctly quiet": 129,
+      "too early": 19,
+      "detected": 9,
+      "too late": 5,
+      "false alarm": 14
+     },
+     "median_warning_ms": 69.14999999999999,
+     "warning_quarter_ms": [
+      37.25000000000001,
+      70.99999999999996
+     ]
+    },
+    "50": {
+     "threshold": 0.9998407520139835,
+     "detected": 5,
+     "disruptions": 635,
+     "detection_rate": 0.007874015748031496,
+     "detection_interval": [
+      0.0033678631586574258,
+      0.018298637486955652
+     ],
+     "false_alarms": 14,
+     "normal": 143,
+     "false_alarm_rate": 0.0979020979020979,
+     "false_alarm_interval": [
+      0.059216706268250326,
+      0.1576257244994531
+     ],
+     "missed": 630,
+     "counts": {
+      "no alarm": 602,
+      "correctly quiet": 129,
+      "too early": 19,
+      "detected": 5,
+      "too late": 9,
+      "false alarm": 14
+     },
+     "median_warning_ms": 70.99999999999996,
+     "warning_quarter_ms": [
+      70.1,
+      80.94999999999999
+     ]
+    }
+   },
+   "no upper limit": {
+    "threshold": 0.9998407520139835,
+    "detected": 27,
+    "disruptions": 635,
+    "detection_rate": 0.04251968503937008,
+    "detection_interval": [
+     0.029384306101341476,
+     0.061156872898820436
+    ],
+    "false_alarms": 14,
+    "normal": 143,
+    "false_alarm_rate": 0.0979020979020979,
+    "false_alarm_interval": [
+     0.059216706268250326,
+     0.1576257244994531
+    ],
+    "missed": 608,
+    "counts": {
+     "no alarm": 602,
+     "correctly quiet": 129,
+     "detected": 27,
+     "too late": 6,
+     "false alarm": 14
+    },
+    "median_warning_ms": 232.64999999999998,
+    "warning_quarter_ms": [
+     80.94999999999999,
+     282.45
+    ]
+   },
+   "other seeds": [
+    {
+     "seed": 0,
+     "detection_rate": 0.012598425196850394,
+     "false_alarm_rate": 0.0979020979020979,
+     "median_warning_ms": 69.62499999999999
+    }
+   ],
+   "curve": [
+    [
+     0.006993006993006993,
+     0.0
+    ],
+    [
+     0.013986013986013986,
+     0.0
+    ],
+    [
+     0.04895104895104895,
+     0.007874015748031496
+    ],
+    [
+     0.0979020979020979,
+     0.014173228346456693
+    ],
+    [
+     0.14685314685314685,
+     0.026771653543307086
+    ],
+    [
+     0.1958041958041958,
+     0.031496062992125984
+    ],
+    [
+     0.2937062937062937,
+     0.031496062992125984
+    ],
+    [
+     0.3986013986013986,
+     0.047244094488188976
+    ],
+    [
+     0.4965034965034965,
+     0.05511811023622047
+    ],
+    [
+     0.6993006993006993,
+     0.08661417322834646
+    ],
+    [
+     0.8951048951048951,
+     0.08661417322834646
+    ]
+   ]
+  },
+  "current gap": {
+   "main": {
+    "threshold": 3.0314779281616215,
+    "detected": 0,
+    "disruptions": 635,
+    "detection_rate": 0.0,
+    "detection_interval": [
+     0.0,
+     0.0060131646559428865
+    ],
+    "false_alarms": 7,
+    "normal": 143,
+    "false_alarm_rate": 0.04895104895104895,
+    "false_alarm_interval": [
+     0.02391143959873332,
+     0.0975900696972123
+    ],
+    "missed": 635,
+    "counts": {
+     "no alarm": 635,
+     "correctly quiet": 136,
+     "false alarm": 7
+    },
+    "median_warning_ms": null,
+    "warning_quarter_ms": null
+   },
+   "any warning up to 100 ms": {
+    "5": {
+     "threshold": 3.0314779281616215,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 7,
+     "normal": 143,
+     "false_alarm_rate": 0.04895104895104895,
+     "false_alarm_interval": [
+      0.02391143959873332,
+      0.0975900696972123
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 136,
+      "false alarm": 7
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    },
+    "10": {
+     "threshold": 3.0314779281616215,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 7,
+     "normal": 143,
+     "false_alarm_rate": 0.04895104895104895,
+     "false_alarm_interval": [
+      0.02391143959873332,
+      0.0975900696972123
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 136,
+      "false alarm": 7
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    },
+    "20": {
+     "threshold": 3.0314779281616215,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 7,
+     "normal": 143,
+     "false_alarm_rate": 0.04895104895104895,
+     "false_alarm_interval": [
+      0.02391143959873332,
+      0.0975900696972123
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 136,
+      "false alarm": 7
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    },
+    "50": {
+     "threshold": 3.0314779281616215,
+     "detected": 0,
+     "disruptions": 635,
+     "detection_rate": 0.0,
+     "detection_interval": [
+      0.0,
+      0.0060131646559428865
+     ],
+     "false_alarms": 7,
+     "normal": 143,
+     "false_alarm_rate": 0.04895104895104895,
+     "false_alarm_interval": [
+      0.02391143959873332,
+      0.0975900696972123
+     ],
+     "missed": 635,
+     "counts": {
+      "no alarm": 635,
+      "correctly quiet": 136,
+      "false alarm": 7
+     },
+     "median_warning_ms": null,
+     "warning_quarter_ms": null
+    }
+   },
+   "no upper limit": {
+    "threshold": 3.0314779281616215,
+    "detected": 0,
+    "disruptions": 635,
+    "detection_rate": 0.0,
+    "detection_interval": [
+     0.0,
+     0.0060131646559428865
+    ],
+    "false_alarms": 7,
+    "normal": 143,
+    "false_alarm_rate": 0.04895104895104895,
+    "false_alarm_interval": [
+     0.02391143959873332,
+     0.0975900696972123
+    ],
+    "missed": 635,
+    "counts": {
+     "no alarm": 635,
+     "correctly quiet": 136,
+     "false alarm": 7
+    },
+    "median_warning_ms": null,
+    "warning_quarter_ms": null
+   },
+   "other seeds": [
+    {
+     "seed": 0,
+     "detection_rate": 0.0,
+     "false_alarm_rate": 0.04895104895104895,
+     "median_warning_ms": null
+    }
+   ],
+   "curve": [
+    [
+     0.006993006993006993,
+     0.0
+    ],
+    [
+     0.013986013986013986,
+     0.0
+    ],
+    [
+     0.04895104895104895,
+     0.0
+    ],
+    [
+     0.0979020979020979,
+     0.0
+    ],
+    [
+     0.14685314685314685,
+     0.0
+    ],
+    [
+     0.1958041958041958,
+     0.0
+    ],
+    [
+     0.2937062937062937,
+     0.0
+    ],
+    [
+     0.3986013986013986,
+     0.0
+    ],
+    [
+     0.4965034965034965,
+     0.0
+    ],
+    [
+     0.6993006993006993,
+     0.0
+    ],
+    [
+     0.8951048951048951,
+     0.009448818897637795
+    ]
+   ]
+  }
+ }
+}

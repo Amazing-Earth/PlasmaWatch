@@ -1,0 +1,15 @@
+{
+  "name": "main",
+  "data": "data",
+  "shares": [0.6, 0.2, 0.2],
+  "split_seed": 0,
+  "model_seeds": [0, 1, 2],
+  "allowed_false_alarms": 0.10,
+  "allowed_wrong_flags": 0.05,
+  "min_warning": 0.030,
+  "max_warning": 0.100,
+  "other_min_warnings": [0.005, 0.010, 0.020, 0.050],
+  "fault_lead": 0.100,
+  "several_groups": [2, 3, 5],
+  "resamples": 2000
+}

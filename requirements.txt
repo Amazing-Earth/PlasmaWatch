@@ -1,0 +1,11 @@
+# Only for realdata/. The simulated laboratory needs nothing.
+# Tested with Python 3.13 and these versions.
+numpy==2.5.5
+torch==2.16.0
+xgboost==3.5.0
+scikit-learn==1.10.0
+pandas==3.1.2
+pyarrow==27.0.0
+requests==2.34.2
+numcodecs==0.18.0
+scipy==1.18.1

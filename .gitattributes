@@ -1,0 +1,4 @@
+# The trained models and results are recognised by their exact bytes.
+models/** -text
+results/** -text
+results/** linguist-generated
